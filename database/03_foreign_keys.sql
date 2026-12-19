@@ -1,0 +1,23 @@
+-- 22 foreign keys. Snowflake does not enforce them; run after 01_tables. Skip this file for the no-keys variant.
+alter table SALES.CUSTOMERS add constraint CUSTOMERS_ACCOUNT_MANAGER_ID_FKEY foreign key (ACCOUNT_MANAGER_ID) references HR.EMPLOYEES(EMPLOYEE_ID);
+alter table SALES.ORDERS add constraint ORDERS_CUSTOMER_ID_FKEY foreign key (CUSTOMER_ID) references SALES.CUSTOMERS(CUSTOMER_ID);
+alter table SALES.ORDERS add constraint ORDERS_SALES_REP_ID_FKEY foreign key (SALES_REP_ID) references HR.EMPLOYEES(EMPLOYEE_ID);
+alter table SALES.ORDERS add constraint ORDERS_WAREHOUSE_ID_FKEY foreign key (WAREHOUSE_ID) references INV.WAREHOUSES(WAREHOUSE_ID);
+alter table SALES.ORDER_LINES add constraint ORDER_LINES_ORDER_ID_FKEY foreign key (ORDER_ID) references SALES.ORDERS(ORDER_ID);
+alter table SALES.ORDER_LINES add constraint ORDER_LINES_PRODUCT_ID_FKEY foreign key (PRODUCT_ID) references INV.PRODUCTS(PRODUCT_ID);
+alter table SALES.RETURNS add constraint RETURNS_ORDER_LINE_ID_FKEY foreign key (ORDER_LINE_ID) references SALES.ORDER_LINES(LINE_ID);
+alter table INV.PRODUCTS add constraint PRODUCTS_CATEGORY_ID_FKEY foreign key (CATEGORY_ID) references INV.CATEGORIES(CATEGORY_ID);
+alter table INV.STOCK_LEVELS add constraint STOCK_LEVELS_WAREHOUSE_ID_FKEY foreign key (WAREHOUSE_ID) references INV.WAREHOUSES(WAREHOUSE_ID);
+alter table INV.STOCK_LEVELS add constraint STOCK_LEVELS_PRODUCT_ID_FKEY foreign key (PRODUCT_ID) references INV.PRODUCTS(PRODUCT_ID);
+alter table FIN.INVOICES add constraint INVOICES_ORDER_ID_FKEY foreign key (ORDER_ID) references SALES.ORDERS(ORDER_ID);
+alter table FIN.PAYMENTS add constraint PAYMENTS_INVOICE_ID_FKEY foreign key (INVOICE_ID) references FIN.INVOICES(INVOICE_ID);
+alter table LOG.SHIPMENTS add constraint SHIPMENTS_ORDER_ID_FKEY foreign key (ORDER_ID) references SALES.ORDERS(ORDER_ID);
+alter table LOG.SHIPMENTS add constraint SHIPMENTS_CARRIER_ID_FKEY foreign key (CARRIER_ID) references LOG.CARRIERS(CARRIER_ID);
+alter table PROC.PO_LINES add constraint PO_LINES_PO_ID_FKEY foreign key (PO_ID) references PROC.PURCHASE_ORDERS(PO_ID);
+alter table PROC.PO_LINES add constraint PO_LINES_PRODUCT_ID_FKEY foreign key (PRODUCT_ID) references INV.PRODUCTS(PRODUCT_ID);
+alter table PROC.PURCHASE_ORDERS add constraint PURCHASE_ORDERS_SUPPLIER_ID_FKEY foreign key (SUPPLIER_ID) references PROC.SUPPLIERS(SUPPLIER_ID);
+alter table SVC.TICKETS add constraint TICKETS_CUSTOMER_ID_FKEY foreign key (CUSTOMER_ID) references SALES.CUSTOMERS(CUSTOMER_ID);
+alter table HR.EMPLOYEES add constraint EMPLOYEES_DEPARTMENT_ID_FKEY foreign key (DEPARTMENT_ID) references HR.DEPARTMENTS(DEPARTMENT_ID);
+alter table HR.EMPLOYEES add constraint EMPLOYEES_MANAGER_ID_FKEY foreign key (MANAGER_ID) references HR.EMPLOYEES(EMPLOYEE_ID);
+alter table MKT.CAMPAIGN_ORDERS add constraint CAMPAIGN_ORDERS_CAMPAIGN_ID_FKEY foreign key (CAMPAIGN_ID) references MKT.CAMPAIGNS(CAMPAIGN_ID);
+alter table MKT.CAMPAIGN_ORDERS add constraint CAMPAIGN_ORDERS_ORDER_ID_FKEY foreign key (ORDER_ID) references SALES.ORDERS(ORDER_ID);

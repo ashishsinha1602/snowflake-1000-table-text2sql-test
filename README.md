@@ -7,7 +7,55 @@ Shared so anyone can run their own setup (for example Cortex Sense, Business Ont
 
 - One Snowflake database, 12 business schemas, 1,038 tables (sales, orders, invoices, purchasing, support, and so on), plus archive, backup, staging and legacy copies.
 - The data is synthetic. No real people or companies.
-- Available as a Snowflake share (zero-copy). Ask in the Reddit thread or email support@schemagate.app with your account identifier and region.
+- The full schema and data are in the `database` folder of this repo, so you can load it into your own account. No share and no access to our account is needed.
+
+## Load the database into your account
+
+You need SnowSQL or the Snowflake CLI (anything that can run `PUT`). Clone the repo and run this from the repo folder, in a new empty database:
+
+```sql
+create database TEXT2SQL_TEST;
+use database TEXT2SQL_TEST;
+
+-- 1. tables with their primary keys: one file per schema
+!source database/01_tables/CRM.sql
+!source database/01_tables/FIN.sql
+!source database/01_tables/HR.sql
+!source database/01_tables/INV.sql
+!source database/01_tables/IT.sql
+!source database/01_tables/LOG.sql
+!source database/01_tables/MFG.sql
+!source database/01_tables/MKT.sql
+!source database/01_tables/PROC.sql
+!source database/01_tables/SALES.sql
+!source database/01_tables/STG.sql
+!source database/01_tables/SVC.sql
+
+-- 2. upload the data files (gzipped CSV, one per table)
+create or replace stage PUBLIC.LOAD_STG;
+put file://database/data/CRM/*.csv.gz   @PUBLIC.LOAD_STG/CRM/   auto_compress=false;
+put file://database/data/FIN/*.csv.gz   @PUBLIC.LOAD_STG/FIN/   auto_compress=false;
+put file://database/data/HR/*.csv.gz    @PUBLIC.LOAD_STG/HR/    auto_compress=false;
+put file://database/data/INV/*.csv.gz   @PUBLIC.LOAD_STG/INV/   auto_compress=false;
+put file://database/data/IT/*.csv.gz    @PUBLIC.LOAD_STG/IT/    auto_compress=false;
+put file://database/data/LOG/*.csv.gz   @PUBLIC.LOAD_STG/LOG/   auto_compress=false;
+put file://database/data/MFG/*.csv.gz   @PUBLIC.LOAD_STG/MFG/   auto_compress=false;
+put file://database/data/MKT/*.csv.gz   @PUBLIC.LOAD_STG/MKT/   auto_compress=false;
+put file://database/data/PROC/*.csv.gz  @PUBLIC.LOAD_STG/PROC/  auto_compress=false;
+put file://database/data/SALES/*.csv.gz @PUBLIC.LOAD_STG/SALES/ auto_compress=false;
+put file://database/data/STG/*.csv.gz   @PUBLIC.LOAD_STG/STG/   auto_compress=false;
+put file://database/data/SVC/*.csv.gz   @PUBLIC.LOAD_STG/SVC/   auto_compress=false;
+
+-- 3. load every table, then add the foreign keys
+!source database/02_load.sql
+!source database/03_foreign_keys.sql
+```
+
+`database/tables.csv` lists every table with its row count, so you can check the load.
+
+This gives you the database as Cortex Agent saw it: with 1,026 primary keys and 22 foreign keys, and no comments.
+I loaded these files into an empty database and compared all 1,038 tables with the original: same rows, same columns, same keys.
+For the copy schemagate ran on, drop every primary key and skip `03_foreign_keys.sql`.
 
 ## Files
 
