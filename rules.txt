@@ -1,0 +1,4 @@
+Orders marked as test (is_test = 'Y') are left out of every figure, including their lines, invoices and shipments.
+Deleted customers (is_deleted = 'Y') are left out of every count or list of customers.
+Net revenue = quantity x unit price x (1 - discount percent / 100), summed over order lines that are not cancelled, on orders that are not cancelled. Amounts are stored in cents; report money in dollars.
+Use the live tables. Archive, backup, staging and legacy tables are used only when the question asks for them.
