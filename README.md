@@ -81,3 +81,13 @@ Three answers were checked by hand, noted in `hand_check`: W56 and B15 (Cortex r
 | Time per question | about 31 s | about 37 s |
 
 One run each, so treat the numbers as a single measurement, not a benchmark.
+
+## Deeper questions (21 Dec 2026)
+
+A Reddit reader asked about nested queries across 5+ tables, so here are 6 more questions that need 5 to 8 tables each.
+
+- `questions_deep.jsonl`: the 6 questions with expected results.
+- `results_deep.jsonl`: what schemagate returned: 6 of 6 right, about 45k tokens per question. 5 of the 6 queries are nested.
+
+Same no-keys database, same 4 rules in `rules.txt` and same model as round 2. One run. The questions and expected results were written by the maker of schemagate, before the run. Cortex Agent was not run on these.
+`screenshots/6_tables_nested.png` shows X6 asked in the app, on an install that covers 685 tables.
